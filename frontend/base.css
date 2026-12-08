@@ -1,0 +1,83 @@
+/* Shared tokens for the caller page and the staff console. */
+:root {
+  --paper: #f2f5f7;
+  --surface: #ffffff;
+  --ink: #1a2b33;
+  --ink-soft: #4f6470;
+  --rule: #d5dee3;
+  --teal: #00756f;
+  --teal-deep: #005a55;
+  --sky: #dcebef;
+  --red: #c4291c;
+  --red-wash: #fbe9e7;
+  --amber: #b26a00;
+  --amber-wash: #fdf1dc;
+  --on-teal: #ffffff;
+  --marigold: #d48a00;
+  --font: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", "Noto Sans Devanagari", system-ui, sans-serif;
+  --radius-s: 6px;
+  --radius-m: 14px;
+  --surface-2: #f7fafb; --good: #137a43; --good-wash: #dff3e7; --shadow: 0 14px 30px -24px rgb(0 0 0 / .5);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+  --paper: #0b1316; --surface: #142026; --surface-2: #1a2a31; --ink: #eef4f6; --ink-soft: #a9bcc4; --rule: #26383f;
+  --teal: #2fc1b3; --teal-deep: #82e2d8; --sky: #17323a; --red: #ff8578; --red-wash: #3a1b1c;
+  --amber: #f6c066; --amber-wash: #352810; --on-teal: #03201d; --marigold: #f6bc45;
+  --good: #5ad99a; --good-wash: #12301f; --shadow: 0 16px 36px -22px rgb(0 0 0 / .8);
+  color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0b1316; --surface: #142026; --surface-2: #1a2a31; --ink: #eef4f6; --ink-soft: #a9bcc4; --rule: #26383f;
+  --teal: #2fc1b3; --teal-deep: #82e2d8; --sky: #17323a; --red: #ff8578; --red-wash: #3a1b1c;
+  --amber: #f6c066; --amber-wash: #352810; --on-teal: #03201d; --marigold: #f6bc45;
+  --good: #5ad99a; --good-wash: #12301f; --shadow: 0 16px 36px -22px rgb(0 0 0 / .8);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.5;
+}
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
+a { color: var(--teal-deep); }
+button { font: inherit; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* dark mode: a little depth instead of a flat grey-green page */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body {
+    background: radial-gradient(1100px 620px at 15% -12%, color-mix(in srgb, var(--teal) 13%, transparent), transparent 62%),
+                radial-gradient(900px 560px at 100% 110%, color-mix(in srgb, #7b5cff 9%, transparent), transparent 60%), var(--paper);
+    background-attachment: fixed;
+  }
+}
+:root[data-theme="dark"] body {
+  background: radial-gradient(1100px 620px at 15% -12%, color-mix(in srgb, var(--teal) 13%, transparent), transparent 62%),
+              radial-gradient(900px 560px at 100% 110%, color-mix(in srgb, #7b5cff 9%, transparent), transparent 60%), var(--paper);
+  background-attachment: fixed;
+}
+
+/* ================= one motion language for every button ================= */
+button, summary, a.sos { transition: transform .2s cubic-bezier(.2, .8, .2, 1), background-color .25s ease, color .25s ease,
+                                     border-color .25s ease, box-shadow .25s ease, opacity .25s ease; }
+button:not(:disabled):active, summary:active { transform: scale(.96); }
+button:disabled { opacity: .6; cursor: progress; }
+
+/* expand / collapse: the button fills, its chevron turns, the panel glides open (same for every fold) */
+.chev { display: inline-block; width: 8px; height: 8px; margin-left: 2px; border-right: 2px solid currentColor;
+        border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg);
+        transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+[aria-expanded="true"] > .chev { transform: translateY(2px) rotate(-135deg); }
+.fold { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .4s cubic-bezier(.2, .8, .2, 1), opacity .3s ease; }
+.fold.open { grid-template-rows: 1fr; opacity: 1; }
+.fold > .fold-in { min-height: 0; overflow: hidden; }

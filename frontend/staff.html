@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cedarbrook Front Desk</title>
+  <meta name="description" content="Front desk: callers waiting for a person, calls in progress, appointments and patients.">
+  <script src="/static/theme.js?v=1"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600&display=swap">
+  <link rel="stylesheet" href="/static/base.css?v=5">
+  <link rel="stylesheet" href="/static/theme.css?v=1">
+  <link rel="stylesheet" href="/static/staff.css?v=6">
+</head>
+<body class="fd">
+<header class="fd-top">
+  <div class="brand">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/></svg>
+    <div><h1>Front desk</h1><p id="today">Cedarbrook Hospital</p></div>
+  </div>
+  <nav class="who">
+    <button data-theme-toggle></button>
+    <a href="/admin" id="adminLink" hidden>Admin</a>
+    <button id="logout" type="button">Sign out</button>
+  </nav>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Sections">
+  <button role="tab" data-tab="now" aria-selected="true">Right now <b class="pill alert" id="nWaiting">0</b></button>
+  <button role="tab" data-tab="doctors" aria-selected="false">Doctors <b class="pill live-pill" id="nNow">0</b></button>
+  <button role="tab" data-tab="appts" aria-selected="false">Appointments <b class="pill" id="nAppts">0</b></button>
+  <button role="tab" data-tab="patients" aria-selected="false">Patients <b class="pill" id="nPatients">0</b></button>
+  <button role="tab" data-tab="calls" aria-selected="false">Today's calls <b class="pill" id="nCalls">0</b></button>
+</nav>
+
+<main class="fd-main">
+  <section class="panel" data-panel="now">
+    <div class="cols">
+      <div>
+        <h2>Waiting for you</h2>
+        <p class="hint">Call these people back. Emergencies are at the top.</p>
+        <ul class="cards" id="waiting"></ul>
+      </div>
+      <div>
+        <h2>On the phone with the assistant</h2>
+        <p class="hint">Calls happening now. You don't need to do anything unless they come to "Waiting for you".</p>
+        <ul class="cards" id="live"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" data-panel="doctors" hidden>
+    <div class="board-head">
+      <div><h2>Doctor availability</h2>
+        <p class="hint">Live from the booking system and updated every few seconds. Today is walk-in only; phone bookings open for the next 14 days.</p></div>
+      <div class="clock-live"><span class="dot"></span><span id="liveClock">--:--</span></div>
+    </div>
+    <div class="tools">
+      <input type="search" id="qDocs" placeholder="Search doctor or department" aria-label="Search doctors">
+      <div class="seg" role="group" aria-label="View">
+        <button data-view="cal" aria-pressed="true">Calendar</button>
+        <button data-view="table" aria-pressed="false">By doctor</button>
+      </div>
+      <div class="seg" role="group" aria-label="Which doctors" id="docsSeg" hidden>
+        <button data-docs="all" aria-pressed="true">All</button>
+        <button data-docs="now" aria-pressed="false">In OPD now</button>
+        <button data-docs="today" aria-pressed="false">Working today</button>
+      </div>
+    </div>
+    <div class="cal-wrap" id="calWrap">
+      <div class="cal-box">
+        <div class="cal-title"><b id="calMonth"></b><span class="hint">Tap a day to see who is free and who is fully booked.</span></div>
+        <div class="cal-head" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span class="sun">Sun</span></div>
+        <div class="calendar" id="calendar"></div>
+        <p class="legend"><span class="sw g"></span>Free <span class="sw a"></span>Few left <span class="sw r"></span>Fully booked <span class="sw o"></span>Not in OPD / leave</p>
+      </div>
+      <aside class="dayview" id="dayView" aria-live="polite"></aside>
+    </div>
+    <div id="tableWrap" hidden>
+      <div class="table-wrap"><table class="grid board">
+        <thead id="boardHead"></thead>
+        <tbody id="board"></tbody>
+      </table></div>
+      <p class="legend"><span class="sw s0"></span>Full <span class="sw s1"></span>Few left <span class="sw s2"></span>Some <span class="sw s3"></span>Plenty <span class="sw off"></span>No OPD / leave</p>
+    </div>
+  </section>
+
+  <section class="panel" data-panel="appts" hidden>
+    <div class="tools">
+      <input type="search" id="qAppts" placeholder="Search name, phone, patient ID or doctor" aria-label="Search appointments">
+      <div class="seg" role="group" aria-label="Which appointments">
+        <button data-when="today" aria-pressed="false">Today</button>
+        <button data-when="upcoming" aria-pressed="true">Upcoming</button>
+        <button data-when="all" aria-pressed="false">Incl. cancelled</button>
+      </div>
+    </div>
+    <div class="table-wrap"><table class="grid">
+      <thead><tr><th>When</th><th>Patient</th><th>Phone</th><th>Doctor</th><th>Status</th></tr></thead>
+      <tbody id="appts"></tbody>
+    </table></div>
+  </section>
+
+  <section class="panel" data-panel="patients" hidden>
+    <div class="tools">
+      <input type="search" id="qPatients" placeholder="Search name, phone or patient ID" aria-label="Search patients">
+    </div>
+    <div class="table-wrap"><table class="grid">
+      <thead><tr><th>Patient ID</th><th>Name</th><th>Phone</th><th>Age</th><th>Booked</th><th>Next visit</th></tr></thead>
+      <tbody id="patients"></tbody>
+    </table></div>
+  </section>
+
+  <section class="panel" data-panel="calls" hidden>
+    <ul class="timeline" id="calls"></ul>
+  </section>
+</main>
+
+<script src="/static/staff.js?v=5"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+/* Light / dark switch shared by sign-in, front desk and admin pages (the caller page has its own copy). */
+.theme {
+  width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--rule); background: var(--surface);
+  display: inline-grid; place-items: center; cursor: pointer; color: var(--ink); flex: none;
+  transition: transform .3s ease, background-color .35s ease, border-color .35s ease;
+}
+.theme:hover { transform: rotate(20deg); border-color: var(--teal); }
+.theme svg { width: 18px; height: 18px; grid-area: 1 / 1; transition: opacity .3s, transform .4s; }
+.theme .sun { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.theme .sun circle { fill: currentColor; }
+.theme .moon { fill: currentColor; opacity: 0; transform: rotate(-60deg) scale(.6); }
+:root[data-theme="dark"] .theme .sun { opacity: 0; transform: rotate(60deg) scale(.6); }
+:root[data-theme="dark"] .theme .moon { opacity: 1; transform: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme .sun { opacity: 0; transform: rotate(60deg) scale(.6); }
+  :root:not([data-theme="light"]) .theme .moon { opacity: 1; transform: none; }
+}
+body { transition: background-color .35s ease, color .35s ease; }

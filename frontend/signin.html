@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cedarbrook Appointments</title>
+  <meta name="description" content="Sign in to book, move or cancel an OPD appointment at Cedarbrook Hospital by voice.">
+  <script src="/static/theme.js?v=1"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600&display=swap">
+  <link rel="stylesheet" href="/static/base.css?v=5">
+  <link rel="stylesheet" href="/static/theme.css?v=1">
+  <link rel="stylesheet" href="/static/signin.css?v=4">
+</head>
+<body class="si">
+  <!-- base animation: sound waves rolling across a slowly drifting dot grid -->
+  <div class="bg" aria-hidden="true">
+    <div class="dots"></div>
+    <svg class="waves" viewBox="0 0 2400 300" preserveAspectRatio="none">
+      <path class="w w1" d="M0 160 C 150 100 300 220 450 160 S 750 100 900 160 S 1200 220 1350 160 S 1650 100 1800 160 S 2100 220 2250 160 S 2400 120 2400 160"/>
+      <path class="w w2" d="M0 190 C 200 130 400 250 600 190 S 1000 130 1200 190 S 1600 250 1800 190 S 2200 130 2400 190"/>
+      <path class="w w3" d="M0 220 C 120 190 240 250 360 220 S 600 190 720 220 S 960 250 1080 220 S 1320 190 1440 220 S 1680 250 1800 220 S 2040 190 2160 220 S 2400 240 2400 220"/>
+    </svg>
+  </div>
+
+  <div class="shell">
+    <!-- left: sign in -->
+    <section class="side" aria-labelledby="title">
+      <header class="top">
+        <span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/></svg>Cedarbrook Hospital</span>
+        <button data-theme-toggle></button>
+      </header>
+
+      <div class="intro">
+        <h1 id="title">Book your doctor<br>by voice</h1>
+        <p class="lede">Sign in once with your name and your mobile number or email. We'll remember you, so the assistant knows who is calling.</p>
+      </div>
+
+      <form id="form" novalidate>
+        <label for="name">Full name</label>
+        <input id="name" name="name" autocomplete="name" placeholder="e.g. Asha Verma" required>
+        <div class="via" role="radiogroup" aria-label="Sign in with">
+          <span class="via-label">Sign in with</span>
+          <div class="seg">
+            <button type="button" role="radio" aria-checked="true" data-via="phone">Mobile number</button>
+            <button type="button" role="radio" aria-checked="false" data-via="email">Email</button>
+            <span class="seg-thumb" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="field" data-for="phone">
+          <label for="phone" class="visually-hidden">Mobile number</label>
+          <div class="tel">
+            <span class="cc" aria-hidden="true">+91</span>
+            <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="98765 43210" maxlength="14">
+          </div>
+        </div>
+        <div class="field" data-for="email" hidden>
+          <label for="email" class="visually-hidden">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+          <p class="hint">The assistant will ask for your mobile number once, when you book.</p>
+        </div>
+        <p class="error" id="error" role="alert"></p>
+        <button class="go" id="go" type="submit"><span id="goText">Continue</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
+
+        <div class="or"><span>or</span></div>
+        <div class="google-wrap" id="googleWrap">
+          <button type="button" class="google" id="google" disabled aria-describedby="googleNote">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+            Continue with Google
+          </button>
+          <div id="gsi" hidden></div>
+        </div>
+        <p class="note" id="googleNote">Google sign-in is available on the hosted site.</p>
+      </form>
+
+      <footer class="foot">
+        <a class="sos" href="tel:108">Emergency? Call 108</a>
+        <span>Your number is used only for your appointments.</span>
+      </footer>
+    </section>
+
+    <!-- right: the assistant taking a call, on a loop -->
+    <section class="scene" aria-hidden="true">
+      <div class="phone" id="callCard" data-step="0">
+        <div class="call-top">
+          <div class="avatar"><span class="pulse"></span><span class="pulse p2"></span>
+            <svg viewBox="0 0 24 24"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/></svg></div>
+          <div class="who"><b>Cedarbrook assistant</b><span class="status" id="callStatus">Incoming call…</span></div>
+          <span class="clock" id="clock">00:00</span>
+        </div>
+
+        <div class="eq" id="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+        <ol class="chat" id="chat">
+          <li class="msg you" data-at="2"><span class="tag">You · English</span>I need a skin doctor on Friday evening.</li>
+          <li class="msg bot" data-at="3">Dr. Rekha Mehta is free on Friday, 20 November at five in the evening. Shall I book it?</li>
+          <li class="msg you hi" data-at="4" lang="hi"><span class="tag">You · हिन्दी</span>Haan, book kar dijiye.</li>
+          <li class="ticket" data-at="5">
+            <span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            <div><b>Booked</b><span>Dr. Rekha Mehta · Dermatology</span><span>Fri 20 Nov · 5:00 PM</span></div>
+            <em>CB-100005</em>
+          </li>
+        </ol>
+
+        <div class="accept" id="accept">
+          <span class="ring-btn decline"><svg viewBox="0 0 24 24"><path d="M12 9c-1.6 0-3.1.3-4.6.7v3.1c0 .4-.2.7-.6.9-1 .5-1.9 1.1-2.6 1.8-.2.2-.4.3-.7.3s-.5-.1-.7-.3L.3 13c-.2-.2-.3-.4-.3-.7s.1-.5.3-.7A16.9 16.9 0 0 1 12 7c4.6 0 8.7 1.8 11.7 4.6.2.2.3.4.3.7s-.1.5-.3.7l-2.5 2.5c-.2.2-.4.3-.7.3s-.5-.1-.7-.3c-.8-.7-1.7-1.3-2.6-1.8-.3-.2-.6-.5-.6-.9V9.7C15.1 9.3 13.6 9 12 9z"/></svg></span>
+          <span class="ring-btn answer"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></span>
+        </div>
+      </div>
+      <p class="caption">Speak English, Hindi or Marathi. Interrupt any time.</p>
+    </section>
+  </div>
+
+  <script src="/static/signin.js?v=2"></script>
+</body>
+</html>

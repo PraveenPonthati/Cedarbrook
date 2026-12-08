@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cedarbrook Admin</title>
+  <meta name="description" content="Staff console for Cedarbrook Hospital's voice appointment line: transfers, calls and latency.">
+  <script src="/static/theme.js?v=1"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap">
+  <link rel="stylesheet" href="/static/base.css?v=5">
+  <link rel="stylesheet" href="/static/theme.css?v=1">
+  <link rel="stylesheet" href="/static/admin.css?v=5">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Admin · system health</h1>
+    <p class="sub" id="today">Cedarbrook appointment line: latency, calls, tests</p>
+  </div>
+  <div class="top-right">
+    <button data-theme-toggle></button>
+    <span class="health" id="health"></span>
+    <a href="/" target="_blank" rel="noopener">Open caller page</a>
+    <a href="/staff">Front desk</a>
+    <a href="#" id="logout">Sign out</a>
+  </div>
+</header>
+
+<main class="desk">
+  <section class="queue" aria-labelledby="qh">
+    <h2 id="qh">Waiting for a person <span class="count" id="qcount"></span></h2>
+    <ul id="transfers" class="triage"></ul>
+  </section>
+
+  <section class="live" aria-labelledby="lh">
+    <h2 id="lh">Response time</h2>
+    <p class="sub">Latest caller turn, from the moment they stop speaking to the first sound of the reply. Target 1.2 s.</p>
+    <div class="stack" id="stack" aria-hidden="true"><span class="target"></span></div>
+    <dl class="stages" id="stages"></dl>
+    <dl class="today-lat" id="todayLat"></dl>
+  </section>
+
+  <section class="calls" aria-labelledby="ch">
+    <h2 id="ch">Today's calls</h2>
+    <p class="tally" id="tally"></p>
+    <dl class="costs" id="costs" aria-label="Estimated provider cost today"></dl>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Time</th><th scope="col">Outcome</th><th scope="col">What happened</th><th scope="col">Language</th><th scope="col" class="num">Typical reply</th><th scope="col" class="num">Cost</th></tr></thead>
+        <tbody id="calls"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sys" aria-labelledby="sh">
+    <div class="sys-head">
+      <h2 id="sh">System diagnostics</h2>
+      <div class="seg" role="group" aria-label="Period">
+        <button data-period="today" aria-pressed="true">Today</button>
+        <button data-period="all_time" aria-pressed="false">All time</button>
+      </div>
+      <span class="sub" id="sysUpdated"></span>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="sys-grid">
+      <article class="panel-card"><h3>Pipeline</h3><dl class="kv" id="pipeline"></dl></article>
+      <article class="panel-card"><h3>Usage and cost</h3><dl class="kv" id="usage"></dl></article>
+      <article class="panel-card"><h3>Outcomes</h3><div class="bars" id="outcomes"></div>
+        <h4>Why calls ended</h4><div class="bars" id="ends"></div></article>
+      <article class="panel-card"><h3>Safety gates</h3><dl class="kv" id="gates"></dl></article>
+      <article class="panel-card wide"><h3>Tool calls</h3>
+        <div class="table-wrap"><table><thead><tr><th>Tool</th><th class="num">Calls</th><th class="num">Failed</th><th class="num">p50</th><th class="num">p95</th></tr></thead>
+        <tbody id="tools"></tbody></table></div></article>
+      <article class="panel-card"><h3>Top tool errors</h3><div class="bars" id="errors"></div></article>
+      <article class="panel-card"><h3>Server and database</h3><dl class="kv" id="server"></dl></article>
+    </div>
+  </section>
+
+  <section class="tests" aria-labelledby="th">
+    <h2 id="th">Scripted test calls</h2>
+    <div id="tests"><p class="sub">No test run recorded yet. Run <code>python -m tests.harness</code>.</p></div>
+  </section>
+</main>
+
+<dialog id="drawer" class="drawer" aria-labelledby="dh">
+  <div class="drawer-head">
+    <h2 id="dh">Call</h2>
+    <form method="dialog"><button class="ghost">Close</button></form>
+  </div>
+  <div id="drawerBody"></div>
+</dialog>
+
+<script src="/static/admin.js?v=5"></script>
+<script src="/static/admin-sys.js?v=1"></script>
+</body>
+</html>

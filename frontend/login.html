@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cedarbrook Sign In</title>
+  <meta name="description" content="Sign in to the Cedarbrook Hospital front desk or admin console.">
+  <script src="/static/theme.js?v=1"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="/static/base.css?v=5">
+  <link rel="stylesheet" href="/static/theme.css?v=1">
+  <link rel="stylesheet" href="/static/login.css?v=2">
+</head>
+<body class="login">
+  <div class="sky" aria-hidden="true">
+    <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>
+    <svg class="ecg" viewBox="0 0 1200 200" preserveAspectRatio="none">
+      <path class="ecg-line" d="M0 120 H260 l18 -10 l14 10 H360 l12 22 l20 -118 l22 150 l16 -54 H520 l20 -14 l20 14 H760 l12 22 l20 -118 l22 150 l16 -54 H920 l20 -14 l20 14 H1200"/>
+    </svg>
+  </div>
+
+  <button data-theme-toggle class="corner"></button>
+  <main class="card" aria-labelledby="title">
+    <div class="badge" aria-hidden="true">
+      <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
+      <svg viewBox="0 0 24 24"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/></svg>
+    </div>
+    <h1 id="title">Cedarbrook Hospital</h1>
+    <p class="lede" id="lede">Sign in to the front desk</p>
+
+    <form id="form" novalidate>
+      <label for="user">Username</label>
+      <input id="user" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+      <label for="pass">Password</label>
+      <div class="pw">
+        <input id="pass" name="password" type="password" autocomplete="current-password" required>
+        <button type="button" class="peek" id="peek" aria-label="Show password" aria-pressed="false">Show</button>
+      </div>
+      <p class="error" id="error" role="alert"></p>
+      <button class="go" id="go" type="submit"><span>Sign in</span></button>
+    </form>
+
+  </main>
+
+  <script src="/static/login.js?v=1"></script>
+</body>
+</html>
